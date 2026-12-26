@@ -46,7 +46,7 @@
 
   if (window.__intercelestialAdSkipInstalled) return;
   window.__intercelestialAdSkipInstalled = true;
-  window.__intercelestialAdSkipVersion = 3;
+  window.__intercelestialAdSkipVersion = 4;
 
   // Hosts used by the external popunder layer and its companion scripts.
   const AD_HOST_RE = /(^|\.)(riskaudioblinked\.com|portalfluently\.com|spendsdetachment\.com|kettledroopingcontinuation\.com|protrafficinspector\.com|mamshirt\.com|admediacore\.com)$/i;
@@ -63,12 +63,16 @@
   // The popunder library calls `window.open(url, "_blank")` from its capture
   // mousedown handler. Refuse only ad hosts so any legitimate new-tab flow of
   // the page still works.
-  try {
-    const nativeOpen = window.open;
-    if (typeof nativeOpen === 'function' && !nativeOpen.__icAdSkipWrapped) {
+  // The page sometimes replaces window.open after document_start (its own
+  // wrapper), which would drop our guard, so re-apply it from the periodic
+  // scan below whenever the current window.open is not guarded.
+  function guardWindowOpen() {
+    try {
+      const currentOpen = window.open;
+      if (typeof currentOpen !== 'function' || currentOpen.__icAdSkipWrapped) return;
       const guardedOpen = function (url) {
         if (isAdUrl(url)) return null;
-        return nativeOpen.apply(this, arguments);
+        return currentOpen.apply(this, arguments);
       };
       guardedOpen.__icAdSkipWrapped = true;
       try {
@@ -80,8 +84,10 @@
       } catch {
         window.open = guardedOpen;
       }
-    }
-  } catch {}
+    } catch {}
+  }
+
+  guardWindowOpen();
 
   // CSS hiding the layer overlay. Keeping the node in the DOM (just hidden)
   // stops the library from re-creating it every 500 ms, because it checks
@@ -240,6 +246,7 @@
   }
 
   function scanAutoScroll(root) {
+    guardWindowOpen();
     const scope = root && root.querySelectorAll ? root : document;
     let nodes;
     try {

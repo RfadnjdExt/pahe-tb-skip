@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Pahe Download Ad Skipper",
+  "version": "1.8.1",
+  "description": "Melewati popup iklan di pahe.ink, intercelestial.com, dan pahe.plus, memutus reload loop di pahe.plus, serta menggulir dan melapangkan tombol verifikasi intercelestial.com untuk diklik manual.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pahe-tb-skip@rfadnjdext",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pahe.ink/*",
+        "https://*.pahe.ink/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false,
+      "js": [
+        "pahe-skip.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://intercelestial.com/*",
+        "https://*.intercelestial.com/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false,
+      "js": [
+        "intercelestial-skip.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://intercelestial.com/*",
+        "https://*.intercelestial.com/*"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "all_frames": false,
+      "js": [
+        "intercelestial-lift.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://pahe.plus/*",
+        "https://*.pahe.plus/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false,
+      "js": [
+        "paheplus-reload-fix.js"
+      ]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "admediacore_block",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "permissions": [
+    "declarativeNetRequest"
+  ]
+}

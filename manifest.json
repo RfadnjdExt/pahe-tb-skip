@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Pahe Download Ad Skipper",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Melewati popup iklan saat mengklik tombol download di pahe.ink, tombol CLICK TO VERIFY di intercelestial.com, dan tombol Click here to continue di pahe.plus, memutus reload loop di pahe.plus, serta mengklik otomatis tombol verifikasi di intercelestial.com dengan input browser asli (chrome.debugger).",
   "background": {
     "service_worker": "auto-click.js"

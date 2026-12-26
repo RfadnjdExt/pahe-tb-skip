@@ -5,3 +5,6 @@ _metadata/
 *.log
 Thumbs.db
 .DS_Store
+
+# web-ext build output
+web-ext-artifacts/
