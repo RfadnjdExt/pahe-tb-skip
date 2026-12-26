@@ -1,0 +1,7 @@
+# Chrome-generated cache for unpacked extensions
+_metadata/
+
+# Local logs / OS junk
+*.log
+Thumbs.db
+.DS_Store
